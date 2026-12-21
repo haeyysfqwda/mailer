@@ -123,3 +123,4 @@ label.check { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; fon
 label.check input { width: auto; margin: 0; }
 label.check small { flex-basis: 100%; }
 input[type="file"] { padding: 8px; }
+
