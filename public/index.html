@@ -33,6 +33,15 @@
           <input name="eventImageUrl" type="url" placeholder="https://..." required>
           <small>Must be a public https link. Email apps can't load local files.</small>
         </label>
+        <label class="check">
+          <input name="showQrBlock" type="checkbox" checked>
+          Show the QR code block
+          <small>Ticked: the "Entry will be through the QR code" box is in the email. Unticked: the whole box is removed.</small>
+        </label>
+        <label>QR block image link <span class="opt">optional</span>
+          <input name="qrImageUrl" type="url" placeholder="https://...">
+          <small>Shown inside the "Entry will be through the QR code" box. Must be a public https link.</small>
+        </label>
         <label>Venue name
           <input name="venueName" type="text" required>
         </label>
@@ -113,3 +122,4 @@
 <script src="app.js"></script>
 </body>
 </html>
+
