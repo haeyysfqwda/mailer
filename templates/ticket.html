@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<title>Your booking is confirmed</title>
+</head>
+<body style="margin:0;padding:0;background:#0f0f10;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0f0f10;">
+<tr><td align="center" style="padding:24px 12px;">
+
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#17171a;border-radius:12px;font-family:Arial,Helvetica,sans-serif;color:#e8e8ea;">
+
+<!-- Header -->
+<tr><td style="background:{{accent}};padding:18px 20px;border-radius:12px 12px 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td align="left" style="font-size:22px;font-weight:bold;color:#ffffff;">{{{brandMark}}}</td>
+    <td align="right" style="font-size:15px;font-weight:bold;color:#ffffff;">{{bookingRef}}</td>
+  </tr></table>
+</td></tr>
+
+<!-- Confirmation message -->
+<tr><td style="padding:24px 20px 8px 20px;">
+  <div style="font-size:18px;font-weight:bold;color:{{accentLight}};">Your booking is confirmed!</div>
+  <div style="font-size:14px;line-height:21px;color:#a9a9b1;margin-top:10px;">Hey {{customerName}}, thank you for your purchase. Please remember to carry a valid photo ID with you. We hope you have a great time!</div>
+</td></tr>
+
+<!-- Event name and image -->
+<tr><td style="padding:16px 20px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td valign="middle" style="padding-right:12px;">
+      <div style="font-size:12px;color:#9a9aa2;">Event</div>
+      <div style="font-size:18px;font-weight:bold;color:#ffffff;line-height:24px;margin-top:4px;">{{eventName}}</div>
+    </td>
+    <td valign="middle" align="right" width="190">
+      <img src="{{eventImageUrl}}" width="190" alt="{{eventName}}" style="display:block;width:190px;max-width:100%;height:auto;border:0;border-radius:6px;">
+    </td>
+  </tr></table>
+</td></tr>
+
+<!-- Entry info box -->
+<!-- <tr><td style="padding:8px 20px 16px 20px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td style="background:#26233a;border-left:4px solid {{accent}};border-radius:4px;padding:16px;font-size:14px;line-height:22px;color:#b4b4bc;">
+      Entry will be through the QR code, which will be available in your account closer to the event.<br><br>
+      Access your tickets from your profile and make sure you're logged in!
+    </td>
+  </tr></table>
+</td></tr> -->
+
+<!-- Ticket details -->
+<tr><td style="padding:0 20px 16px 20px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #2e2e33;border-radius:8px;background:#1b1b1f;border-collapse:separate;">
+    <tr><td style="padding:14px 16px;font-size:15px;font-weight:bold;color:{{accentLight}};">{{ticketLabel}}</td></tr>
+    {{{standRow}}}
+    <tr><td style="padding:12px 16px;border-top:1px solid #2e2e33;font-size:14px;color:#9a9aa2;">Seat No. &nbsp;<span style="color:#ffffff;font-weight:bold;">{{seatNumbers}}</span></td></tr>
+    <tr><td style="padding:12px 16px;border-top:1px solid #2e2e33;font-size:14px;color:#9a9aa2;">Date &nbsp;<span style="color:#ffffff;font-weight:bold;">{{dateText}}</span> &nbsp;&nbsp; Time &nbsp;<span style="color:#ffffff;font-weight:bold;">{{timeText}}</span></td></tr>
+  </table>
+</td></tr>
+
+<!-- Venue, buyer, tickets link, amount -->
+<tr><td style="padding:0 20px 16px 20px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#1b1b1f;border-radius:8px;border-collapse:separate;">
+    <tr><td style="padding:16px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="middle" style="padding-right:10px;">
+          <div style="font-size:12px;color:#9a9aa2;">Venue</div>
+          <div style="font-size:15px;font-weight:bold;color:#ffffff;margin-top:6px;">{{venueName}}</div>
+          <div style="font-size:12px;line-height:18px;color:#9a9aa2;margin-top:4px;">{{venueAddress}}</div>
+        </td>
+        <td valign="middle" align="right" width="140">
+          <a href="{{directionsUrl}}" style="display:inline-block;border:1px solid #6b6b75;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:bold;color:#ffffff;text-decoration:none;">Get Directions</a>
+        </td>
+      </tr></table>
+    </td></tr>
+    <tr><td style="padding:12px 16px;border-top:1px solid #2e2e33;">
+      <div style="font-size:12px;color:#9a9aa2;">Purchased by</div>
+      <div style="font-size:15px;font-weight:bold;color:#ffffff;margin-top:6px;">{{customerName}}</div>
+    </td></tr>
+    {{{paidBlock}}}
+  </table>
+</td></tr>
+
+<!-- Prohibited items -->
+<tr><td style="padding:0 20px 16px 20px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#1b1b1f;border-radius:8px;border-collapse:separate;">
+    <tr><td style="padding:18px 16px;">
+      <div style="font-size:18px;font-weight:bold;color:#ffffff;">Prohibited list of items</div>
+      <div style="font-size:13px;color:#9a9aa2;margin:6px 0 12px 0;">The following items are not allowed at this event.</div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        {{{prohibitedRows}}}
+      </table>
+    </td></tr>
+  </table>
+</td></tr>
+
+<!-- Terms -->
+<tr><td style="padding:8px 20px;">
+  <div style="font-size:15px;font-weight:bold;color:#ffffff;margin-bottom:10px;">Terms &amp; Conditions</div>
+  <ul style="margin:0;padding-left:20px;font-size:12px;line-height:19px;color:#9a9aa2;">
+    {{{termsList}}}
+  </ul>
+</td></tr>
+
+<!-- Help -->
+<tr><td style="padding:16px 20px 24px 20px;">
+  <div style="font-size:15px;font-weight:bold;color:#ffffff;">Have questions?</div>
+  <div style="font-size:13px;line-height:20px;color:#9a9aa2;margin-top:6px;">{{{helpLine}}}</div>
+</td></tr>
+
+</table>
+
+{{{bottomImageBlock}}}
+
+</td></tr>
+</table>
+</body>
+</html>
