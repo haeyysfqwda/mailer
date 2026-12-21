@@ -1,0 +1,16 @@
+{
+  "name": "ticket-mailer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fill a booking-confirmation email template from a form and send it with Brevo",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
