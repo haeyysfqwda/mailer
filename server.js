@@ -70,6 +70,7 @@ function validate(body) {
     receiverEmail: clean(body.receiverEmail, 120),
     eventName: clean(body.eventName, 150),
     eventImageUrl: clean(body.eventImageUrl, 500),
+    qrImageUrl: clean(body.qrImageUrl, 500),
     venueName: clean(body.venueName, 120),
     venueAddress: clean(body.venueAddress, 250),
     ticketCount: parseInt(body.ticketCount, 10),
@@ -80,6 +81,7 @@ function validate(body) {
     endTime: clean(body.endTime, 5),
     amountPaid: clean(body.amountPaid, 30),
     bookingRef: clean(body.bookingRef, 12).toUpperCase(),
+    showQrBlock: !(body.showQrBlock === false || body.showQrBlock === 'false'),
     attachImage: body.attachImage === true || body.attachImage === 'true',
   };
 
@@ -103,6 +105,8 @@ function validate(body) {
   if (d.receiverEmail && !EMAIL_RE.test(d.receiverEmail)) errors.push('Receiver email is not a valid address.');
   if (d.eventImageUrl && !/^https:\/\/[^\s"'<>]+$/i.test(d.eventImageUrl))
     errors.push('Event image must be a public https:// link (email apps block local files).');
+  if (d.qrImageUrl && !/^https:\/\/[^\s"'<>]+$/i.test(d.qrImageUrl))
+    errors.push('QR block image must be a public https:// link, or left blank.');
   if (!Number.isInteger(d.ticketCount) || d.ticketCount < 1 || d.ticketCount > 50)
     errors.push('Number of tickets must be between 1 and 50.');
   if (d.date && (!/^\d{4}-\d{2}-\d{2}$/.test(d.date) || isNaN(new Date(`${d.date}T00:00:00`))))
@@ -163,7 +167,27 @@ function renderEmail(d) {
     ? `<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin-top:16px;"><tr><td><img src="data:image/png;base64,${d.bottomImage}" width="600" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:12px;"></td></tr></table>`
     : '';
 
+  // Optional image inside the "Entry will be through the QR code" box.
+  const qrImageBlock = d.qrImageUrl
+    ? `<div style="margin-top:14px;"><img src="${esc(d.qrImageUrl)}" width="220" alt="" style="display:block;width:220px;max-width:100%;height:auto;border:0;border-radius:6px;"></div>`
+    : '';
+
+  // The whole "Entry will be through the QR code" box. Left out completely when showQrBlock is false.
+  const qrBlock = d.showQrBlock
+    ? `<!-- Entry info box -->
+<tr><td style="padding:8px 20px 16px 20px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td style="background:#26233a;border-left:4px solid ${esc(config.accent)};border-radius:4px;padding:16px;font-size:14px;line-height:22px;color:#b4b4bc;">
+      Entry will be through the QR code.${qrImageBlock}
+      <div style="margin-top:14px;">QR Code Will Be Visible 4 Hrs Before The Event</div>
+    </td>
+  </tr></table>
+</td></tr>
+`
+    : '';
+
   return render(template, {
+    qrBlock,
     bottomImageBlock,
     accent: config.accent,
     accentLight: config.accentLight,
@@ -218,7 +242,7 @@ app.post('/api/send', async (req, res) => {
         subject: `Booking confirmed: ${d.eventName}`,
         htmlContent: renderEmail(d),
         // Gmail won't show base64 images inside the email body, so the PNG can also go along as a normal attachment.
-        ...(d.bottomImage && d.attachImage ? { attachment: [{ name: 'ticket-qr.png', content: d.bottomImage }] } : {}),
+        ...(d.bottomImage && d.attachImage ? { attachment: [{ name: 'ticket-image.png', content: d.bottomImage }] } : {}),
       }),
     });
 
@@ -237,3 +261,4 @@ app.post('/api/send', async (req, res) => {
 
 const port = process.env.PORT || 3000;
 app.listen(port, () => console.log(`Ticket mailer running at http://localhost:${port}`));
+
