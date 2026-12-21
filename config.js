@@ -1,8 +1,18 @@
 // Branding and the fixed text blocks of the email. Edit these to match your own policies.
+// Hosting dashboards (Render, etc.) keep quotes and spaces you type, and people often leave off the "#".
+// This cleans the value up and falls back to the default if it is not a valid hex color.
+function color(value, fallback) {
+  const v = String(value || '').trim().replace(/^["']+|["']+$/g, '').trim();
+  const hex = v.replace(/^#/, '');
+  if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex)) return '#' + hex;
+  if (v) console.warn(`Ignoring invalid brand color "${value}". Use a hex code like #7c4dff.`);
+  return fallback;
+}
+
 module.exports = {
   brandName: process.env.BRAND_NAME || 'Your Brand',
-  accent: process.env.BRAND_COLOR || '#7c4dff',
-  accentLight: process.env.BRAND_ACCENT_LIGHT || '#b9a4ff',
+  accent: color(process.env.BRAND_COLOR, '#7c4dff'),
+  accentLight: color(process.env.BRAND_ACCENT_LIGHT, '#b9a4ff'),
   logoUrl: process.env.BRAND_LOGO_URL || '',
   supportEmail: process.env.SUPPORT_EMAIL || '',
   supportPhone: process.env.SUPPORT_PHONE || '',
