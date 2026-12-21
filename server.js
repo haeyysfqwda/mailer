@@ -218,7 +218,7 @@ app.post('/api/send', async (req, res) => {
         subject: `Booking confirmed: ${d.eventName}`,
         htmlContent: renderEmail(d),
         // Gmail won't show base64 images inside the email body, so the PNG can also go along as a normal attachment.
-        ...(d.bottomImage && d.attachImage ? { attachment: [{ name: 'ticket-image.png', content: d.bottomImage }] } : {}),
+        ...(d.bottomImage && d.attachImage ? { attachment: [{ name: 'ticket-qr.png', content: d.bottomImage }] } : {}),
       }),
     });
 
