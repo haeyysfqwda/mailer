@@ -53,6 +53,7 @@ async function collect() {
   delete data.accessKey;
   delete data.bottomImageFile;
   data.attachImage = form.elements.attachImage.checked;
+  data.showQrBlock = form.elements.showQrBlock.checked;
   data.bottomImage = await readImage();
   return data;
 }
@@ -115,3 +116,4 @@ form.addEventListener('submit', async (e) => {
     sendBtn.disabled = false;
   }
 });
+
