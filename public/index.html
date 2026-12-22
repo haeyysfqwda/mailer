@@ -38,6 +38,11 @@
           Show the QR code block
           <small>Ticked: the "Entry will be through the QR code" box is in the email. Unticked: the whole box is removed.</small>
         </label>
+        <label class="check">
+          <input name="qrLocked" type="checkbox" checked>
+          QR code is locked
+          <small>Ticked: the line "QR Code Will Be Visible 4 Hrs Before The Event" is shown. Unticked: that line is removed.</small>
+        </label>
         <label>QR block image link <span class="opt">optional</span>
           <input name="qrImageUrl" type="url" placeholder="https://...">
           <small>Shown inside the "Entry will be through the QR code" box. Must be a public https link.</small>
@@ -122,4 +127,3 @@
 <script src="app.js"></script>
 </body>
 </html>
-
