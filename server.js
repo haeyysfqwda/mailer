@@ -81,6 +81,7 @@ function validate(body) {
     endTime: clean(body.endTime, 5),
     amountPaid: clean(body.amountPaid, 30),
     bookingRef: clean(body.bookingRef, 12).toUpperCase(),
+    qrLocked: !(body.qrLocked === false || body.qrLocked === 'false'),
     showQrBlock: !(body.showQrBlock === false || body.showQrBlock === 'false'),
     attachImage: body.attachImage === true || body.attachImage === 'true',
   };
@@ -172,6 +173,11 @@ function renderEmail(d) {
     ? `<div style="margin-top:14px;"><img src="${esc(d.qrImageUrl)}" width="220" alt="" style="display:block;width:220px;max-width:100%;height:auto;border:0;border-radius:6px;"></div>`
     : '';
 
+  // Shown only while the QR code is still locked.
+  const qrLockedLine = d.qrLocked
+    ? `<div style="margin-top:14px;">QR Code Will Be Visible 4 Hrs Before The Event</div>`
+    : '';
+
   // The whole "Entry will be through the QR code" box. Left out completely when showQrBlock is false.
   const qrBlock = d.showQrBlock
     ? `<!-- Entry info box -->
@@ -179,7 +185,7 @@ function renderEmail(d) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
     <td style="background:#26233a;border-left:4px solid ${esc(config.accent)};border-radius:4px;padding:16px;font-size:14px;line-height:22px;color:#b4b4bc;">
       Entry will be through the QR code.${qrImageBlock}
-      <div style="margin-top:14px;">QR Code Will Be Visible 4 Hrs Before The Event</div>
+${qrLockedLine}
     </td>
   </tr></table>
 </td></tr>
@@ -261,4 +267,3 @@ app.post('/api/send', async (req, res) => {
 
 const port = process.env.PORT || 3000;
 app.listen(port, () => console.log(`Ticket mailer running at http://localhost:${port}`));
-
