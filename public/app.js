@@ -54,6 +54,7 @@ async function collect() {
   delete data.bottomImageFile;
   data.attachImage = form.elements.attachImage.checked;
   data.showQrBlock = form.elements.showQrBlock.checked;
+  data.qrLocked = form.elements.qrLocked.checked;
   data.bottomImage = await readImage();
   return data;
 }
